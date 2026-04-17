@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Irfan Mufarrid</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                brand: '#ffcc00', 
+                dark: '#0a0a0a',
+              },
+              animation: {
+                'fade-in': 'fadeIn 1s ease-out forwards',
+                'float': 'floating 3s ease-in-out infinite',
+              },
+              keyframes: {
+                fadeIn: {
+                  '0%': { opacity: '0', transform: 'translateY(20px)' },
+                  '100%': { opacity: '1', transform: 'translateY(0)' },
+                },
+                floating: {
+                  '0%, 100%': { transform: 'translateY(0px)' },
+                  '50%': { transform: 'translateY(-10px)' },
+                }
+              }
+            }
+          }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .glass-card {
+                @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] shadow-2xl;
+            }
+            .menu-link {
+                @apply block p-5 bg-white/5 text-white no-underline rounded-2xl font-semibold border border-white/5 transition-all duration-300 hover:bg-brand hover:text-black hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(255,204,0,0.4)];
+            }
+        }
+        body {
+            background: radial-gradient(circle at top right, #1a1a1a, #000);
+            /* Custom Scrollbar agar keren */
+            scrollbar-width: thin;
+            scrollbar-color: #ffcc00 #0a0a0a;
+        }
+        /* Scrollbar untuk Chrome, Safari, dan Edge */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffcc00;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-['Poppins'] bg-dark text-white min-h-screen flex flex-col items-center justify-start md:justify-center p-6 overflow-y-auto">
+
+    <div class="glass-card w-full max-w-md p-10 text-center animate-fade-in relative z-10 my-10">
+        
+        <div class="w-24 h-24 bg-brand mx-auto rounded-3xl mb-6 flex items-center justify-center text-4xl shadow-[0_10px_40px_rgba(255,204,0,0.3)] animate-float">
+            🚀
+        </div>
+
+        <h1 class="text-4xl font-bold tracking-tight mb-2 text-white">BERANDA</h1>
+        <p class="text-brand/80 text-sm font-medium tracking-widest uppercase mb-10">Blog Digital Irfan Mufarrid</p>
+        
+        <div class="space-y-4">
+            <a href="pertemuan1blog.html" class="menu-link">📚 BACA BLOG - TABEL & VIDEO</a>
+            <a href="pertemuan2login.html" class="menu-link">🆔 DATA DIRI</a>
+            <a href="pertemuan3komentar.html" class="menu-link">💬 TINGGALKAN KOMENTAR</a>
+            <a href="pertemuan4tentang.html" class="menu-link">🌟 TENTANG SAYA</a>
+            <a href="pertemuan5kenangan.html" class="menu-link">👻 MEMORY GALLERY</a>
+        </div>
+
+        <footer class="mt-12 text-gray-500 text-xs tracking-widest uppercase">
+            Designed by Mochammad Irfan Mufarrid Ramadhan 2026        </footer>
+    </div>
+
+    <div class="fixed top-0 -left-20 w-80 h-80 bg-brand/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="fixed bottom-0 -right-20 w-80 h-80 bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <audio id="bg-music" loop>
+        <source src="gypsykid.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-btn" onclick="toggleMusic()" 
+         class="fixed bottom-8 right-8 bg-brand text-black px-8 py-4 rounded-full font-bold cursor-pointer shadow-[0_10px_30px_rgba(255,204,0,0.4)] z-50 transition-all hover:scale-110 active:scale-90 flex items-center gap-3">
+        <span id="m-icon">🎵</span> <span id="m-text">Play Music</span>
+    </div>
+
+    <script src="javascript.js"></script>
+
+</body>
+</html>

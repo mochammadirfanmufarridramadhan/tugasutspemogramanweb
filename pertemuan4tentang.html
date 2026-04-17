@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 4 - Tentang Saya & CV - Irfan Mufarrid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 40px 20px;
+            background: #0a0a0a;
+            color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            max-width: 900px;
+            width: 100%;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s ease-out;
+        }
+
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            color: white;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 30px;
+        }
+
+        .profile-pic-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #ffcc00;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            flex-shrink: 0;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h2 {
+            margin: 0;
+            color: #ffcc00;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .profile-title {
+            color: #ccc;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .meta-info {
+            list-style: none;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 204, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .meta-info li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .meta-info strong {
+            color: #ffcc00;
+        }
+
+        p {
+            font-size: 16px;
+            color: #ccc;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        strong {
+            color: #fff;
+        }
+
+        em {
+            color: #ffcc00;
+            font-style: normal;
+            font-weight: bold;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 40px 0;
+        }
+
+        .cv-section {
+            margin-top: 50px;
+        }
+
+        .cv-section-title {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cv-section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .cv-block {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cv-sub-title {
+            color: #ffcc00;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .cv-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .cv-list li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+            color: #ccc;
+        }
+
+        .cv-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #ffcc00;
+        }
+
+        .cv-list li strong {
+            display: block;
+            color: #fff;
+        }
+
+        .cv-list li span.time {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .skill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: rgba(255, 204, 0, 0.1);
+            color: #ffcc00;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+        }
+
+        .social-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            padding: 0;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .social-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-item:hover {
+            background: #ffcc00;
+            transform: translateY(-5px);
+        }
+
+        .social-item a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .social-item:hover a {
+            color: #000;
+        }
+
+        /* --- MUSIC PLAYER UI --- */
+        #music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ffcc00;
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.4);
+            transition: 0.3s ease;
+            z-index: 100;
+        }
+
+        #music-control:hover {
+            transform: scale(1.05);
+        }
+
+        .pulse {
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+            display: none;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            from {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: 30px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-card">
+        <a href="index.html" class="back-btn">⬅ KEMBALI KE BERANDA</a>
+
+        <div class="profile-header">
+            <div class="profile-pic-container">
+                <img src="fotocv.jpg" alt="Mochammad Irfan Mufarrid Ramadhan" class="profile-pic">
+            </div>
+            <div>
+                <h2>Mochammad Irfan Mufarrid Ramadhan</h2>
+                <div class="profile-title">Mahasiswa Pendidikan Komputer | Universitas Mulawarman</div>
+            </div>
+        </div>
+
+        <ul class="meta-info">
+            <li><strong>📝 Nama Lengkap:</strong> Mochammad Irfan Mufarrid Ramadhan</li>
+            <li><strong>🌍 Asal:</strong> Jombang, Jawa Tmur & Bima, Nusa Tenggara Barat</li>
+            <li><strong>🏠 Domisili:</strong> Samarinda, Kalimantan Timur (Merantau Kuliah)</li>
+            <li><strong>📧 Email:</strong> mochammadirfanmufarridramadhan@gmail.com</li>
+        </ul>
+
+        <p>Halo! Nama saya <strong>Mochammad Irfan Mufarrid Ramadhan</strong>. Saya adalah mahasiswa Universitas Mulawarman, Program Studi Pendidikan Komputer, Angkatan 2024 yang sedang mempelajari mata kuliah <em>Pemrograman Web</em>.</p>
+
+        <p>Dunia komputer pertama kali menarik perhatian saya di era warnet tahun 2007. Saya masih ingat rasa kagum ketika melihat layar menyala dan membuka berbagai program—sesuatu yang bagi teman-teman saya hanya hiburan, bagi saya terasa seperti pintu ke dunia baru yang tak terbatas.</p>
+
+        <p>Seiring waktu, rasa penasaran itu berkembang menjadi passion. Saya mulai belajar secara otodidak, mencoba-coba berbagai hal, dan menyadari bahwa minat ini lebih dari sekadar hobi—ini adalah panggilan untuk memahami dan menguasai teknologi.</p>
+
+        <div class="cv-section">
+            <div class="cv-section-title">📂 Curriculum Vitae</div>
+            <div class="cv-grid">
+                <div class="cv-block">
+                    <div class="cv-sub-title">🎓 Pendidikan</div>
+                    <ul class="cv-list">
+                        <li><strong>Universitas Mulawarman</strong>S1 Pendidikan Komputer <br><span class="time">2024 - Sekarang</span></li>
+                        <li><strong>SMK Negeri 1 Samarinda</strong>Teknik Komputer Jaringan <br><span class="time">2021 - 2024</span></li>
+                    </ul>
+                </div>
+
+                <div class="cv-block">
+                    <div class="cv-sub-title">🛠️ Keahlian</div>
+                    <div class="skill-container">
+                        <span class="skill-badge">HTML5</span>
+                        <span class="skill-badge">Tailwind CSS</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">Networking</span>
+                    </div>
+
+                    <div class="cv-section" style="margin-top: 20px;">
+                        <div class="cv-sub-title">🚀 Pengalaman Organisasi</div>
+                        <ul class="cv-list">
+                            <li>
+                                <strong>Himpunan Mahasiswa (HIMAPKOM)</strong>
+                                Anggota Divisi KPSDM <br>
+                                <span class="time">2024 - 2025</span>
+                            </li>
+                            <li>
+                                <strong>OSIS SMK Negeri 1 Samarinda</strong>
+                                Anggota Sekretaris <br>
+                                <span class="time">2022 - 2023</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <ul class="social-container">
+            <li class="social-item">📸 <a href="https://www.instagram.com/irfanmufarridramadhan/" target="_blank">Instagram</a></li>
+            <li class="social-item">🎵 <a href="https://www.tiktok.com/@irfanmufarridramadhan/" target="_blank">TikTok</a></li>
+            <li class="social-item">💬 <a href="http://wa.me/+6289620042005/" target="_blank">WhatsApp</a></li>
+        </ul>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="edm20102011.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">
+        <div class="pulse" id="pulse"></div>
+        <span id="btn-text">▶️ PLAY MUSIC</span>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const pulse = document.getElementById('pulse');
+        const btnText = document.getElementById('btn-text');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                pulse.style.display = "block";
+                btnText.innerText = "⏸️ PAUSE MUSIC";
+            } else {
+                music.pause();
+                pulse.style.display = "none";
+                btnText.innerText = "▶️ PLAY MUSIC";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
